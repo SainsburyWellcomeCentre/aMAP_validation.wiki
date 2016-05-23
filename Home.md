@@ -17,18 +17,18 @@ The following brain datasets are used:
 These files can be found in the "downscaledBrains" folder. The validation itself consists of the following steps:
 
   1. _[precomputed]_ Generation of STAPLE/SBA agreement segmentations
-  1. _[precomputed]_ Dice-Scoring of users
-  1. _[optional]_ Automated Registration/Segmentation of "Parameter Search" brains using the required parameter range
-  1. _[optional]_ Scoring of all segmentations from [3] to obtain the optimal parameters
-  1. Automated Registration/Segmentation of "Scoring" brains
-  1. Dice-Scoring of automated Segmentation
+  2. _[precomputed]_ Dice-Scoring of users
+  3. _[optional]_ Automated Registration/Segmentation of "Parameter Search" brains using the required parameter range
+  4. _[optional]_ Scoring of all segmentations from [3] to obtain the optimal parameters
+  5. Automated Registration/Segmentation of "Scoring" brains
+  6. Dice-Scoring of automated Segmentation
 
 As noted, steps [1] and [2] were performed already, and the results can be obtained by loading XXXX.mat. Steps [3] and [4] are only necessary if the user wishes to find the optimal parameter for a given segmentation method rather than test it with predefined parameters.
 
-## Automated Registration
-This step is dependent on the software used for registration and will thus differ for each program. As a general rule, the registration software should ideally either put all segmentation results in a common folder or in different sub-folders of a common folder. Example scripts for performing such segmentations with NiftyReg or Elastix can be found in the "registrationRunners" folder (the paths in the scripts would have to be adapted to suit the machine they run on).
+## [5]: Automated Registration
+Step [5] will need to be performed by the user, either using aMAP (see [documentation](https://github.com/SainsburyWellcomeCentre/aMAP/wiki)) or another image registration/segmentation tool to register the [atlas used in our publication](https://github.com/SainsburyWellcomeCentre/aMAP/wiki#amap-package-download) to the individual datasets. Since this step is dependent on the software used for registration, it will differ for each program. As a general rule, the registration software should ideally either put all segmentation results in a common folder or in different sub-folders of a common folder. Example scripts for performing such segmentations with NiftyReg or Elastix can be found in the "registrationRunners" folder (the paths in the scripts would have to be adapted to suit the machine they run on).
 
-## Scoring
+## [6]: Scoring
 This step takes the results from the automated registration and scores them against the segmentations of human raters on the same data.
 
 ### Config Files
@@ -50,10 +50,10 @@ This configuration file contains global parameters, such as the paths to the nec
 * **scale: 0.25** Attempting to score the segmentation on the full resolution is currently not possible. Hence, this specifies the x/y downscaling factor applied to the user segmentations (native x/y size is 1µm).
 
 #### registrations.yml
-This file describes all stored registrations. New ones have to be added by the user with the following parameters:
+This file describes the registrations performed by the user in step [5]. An aMAP/NiftyReg and an Elastix registration are contained in that file, but they serve merely to demonstrate the syntax. The following parameters have to be set by the user for each registration that should be scored:
 
   * **atlasDir**: Either the directory containing all the registered atlas (segmentation) files (e.g. when using NiftyReg) or the base directory for the registration (e.g. when using Elastix).
-  * **atlasNames**: A list pointing to the individual registered atlas (segmentation) files. Combining atlasDir and each entry of atlasNames must result in the full path to the registered atlas files.
+  * **atlasNames**: A list pointing to the individual registered atlas (segmentation) files. Combining atlasDir and each entry of atlasNames (using matlab's fullfile command) must result in the full path to the registered atlas files.
   * **idString**: A unique identifier for the current registration
   * **date:** The date the registration was performed on.
   * **computerID:** An ID describing the computer that was used to do the registration. [defunct]
