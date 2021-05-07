@@ -14,7 +14,7 @@ The following brain datasets are used:
   * MV_131017_MV_7_StitchedImagesPaths_Ch02_12.5-ZsmoothedAffRegNoTrans.nii
   * Ntsr1_169_StitchedImagesPaths_Ch02_12.5-ZsmoothedAffReg2NoTrans.nii
 
-These files can be found in the "downscaledBrains" folder. The validation itself consists of the following steps:
+These files can be found in the "downscaledBrains" folder at [this GIN repository](https://gin.g-node.org/brainglobe/amap_validation). The validation itself consists of the following steps:
 
   1.  Generation of STAPLE/SBA agreement segmentations
   2.  Dice-Scoring of users
